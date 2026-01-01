@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>The Mary’s Residential Cleaning Services</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- PayPal SDK (Canadian dollars, live) -->
+  <script src="https://www.paypal.com/sdk/js?client-id=Afsg4AXKVVtGGEQpzYnPKcC2ZlgVbLSCr9nwzB8qk5Zoe1PUJnoLowy67LG04Iy32wsUqzyqHF8uW6FT&currency=CAD&intent=capture&components=buttons"></script>
+
+  <style>
+    body { font-family: Arial, sans-serif; margin:0; background:#f5f5f5; color:#333; }
+    header { background:#ffb347; color:white; text-align:center; padding:40px 20px; }
+    header h1 { margin:0; font-size:2.5em; }
+    header p { margin:10px 0 0 0; font-size:1.2em; }
+    nav { display:flex; justify-content:center; background:#ffcc80; flex-wrap:wrap; }
+    nav a { margin:10px 15px; text-decoration:none; color:#333; font-weight:bold; padding:10px 15px; border-radius:5px; transition:background 0.3s; }
+    nav a:hover { background:#ffa726; color:white; }
+    section { max-width:900px; margin:20px auto; background:white; padding:30px; border-radius:10px; box-shadow:0 3px 10px rgba(0,0,0,0.1); }
+    h2 { color:#ff8f00; }
+    .service-buttons { display:flex; flex-wrap:wrap; gap:15px; margin-top:20px; }
+    .service-btn { flex:1 1 150px; background:#ffb347; color:white; border:none; padding:20px; font-size:1em; cursor:pointer; border-radius:10px; text-align:center; transition:background 0.3s; }
+    .service-btn:hover { background:#ffa726; }
+    .booking-box label { display:block; margin-top:15px; font-weight:bold; }
+    .booking-box input, .booking-box select { width:100%; padding:10px; margin-top:5px; border-radius:5px; border:1px solid #ccc; }
+    .testimonial { margin-bottom:20px; font-style:italic; }
+    .testimonial span { display:block; margin-top:5px; font-weight:bold; color:#ff8f00; }
+    form input, form textarea { width:100%; padding:10px; margin:10px 0; border-radius:5px; border:1px solid #ccc; }
+    form button { background:#ffb347; color:white; border:none; padding:15px 25px; cursor:pointer; border-radius:10px; font-size:1em; transition:background 0.3s; }
+    form button:hover { background:#ffa726; }
+    footer { text-align:center; padding:30px 20px; background:#ffcc80; }
+    footer a { color:#333; text-decoration:none; font-weight:bold; }
+    #paypal-button-container { margin-top:20px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>The Mary’s Residential Cleaning Services</h1>
+  <p>Professional Bathroom Cleaning • Reliable • Affordable</p>
+</header>
+
+<nav>
+  <a href="#about">About</a>
+  <a href="#services">Services</a>
+  <a href="#booking">Booking</a>
+  <a href="#testimonials">Testimonials</a>
+  <a href="#contact">Contact</a>
+  <a href="#payment">Payment</a>
+</nav>
+
+<section id="about">
+  <h2>About Us</h2>
+  <p>The Mary’s Residential Cleaning Services provides detailed, professional bathroom cleaning for homes and apartments.</p>
+</section>
+
+<section id="services">
+  <h2>Bathroom Cleaning Pricing</h2>
+  <div class="service-buttons">
+    <button class="service-btn" data-price="75">$75 — 1 Bathroom</button>
+    <button class="service-btn" data-price="125">$125 — 2 Bathrooms</button>
+    <button class="service-btn" data-price="150">$150 — 2½ Bathrooms</button>
+    <button class="service-btn" data-price="200">$200 — 3 Bathrooms</button>
+    <button class="service-btn" data-price="225">$225 — 3½ Bathrooms</button>
+  </div>
+  <p><strong>All prices are in Canadian dollars</strong></p>
+</section>
+
+<section id="booking">
+  <h2>Book Your Cleaning</h2>
+  <div class="booking-box">
+    <label>Date</label>
+    <input type="date" id="booking-date">
+
+    <label>Time</label>
+    <input type="time" id="booking-time">
+  </div>
+</section>
+
+<section id="payment">
+  <h2>Secure Payment</h2>
+  <p>Select your service above, then click PayPal to pay.</p>
+  <div id="paypal-button-container"></div>
+</section>
+
+<section id="testimonials">
+  <h2>Client Testimonials</h2>
+  <div class="testimonial">“Very professional and extremely clean. Highly recommend!”<span>— Sarah M.</span></div>
+  <div class="testimonial">“My bathroom has never looked better.”<span>— James L.</span></div>
+</section>
+
+<section id="contact">
+  <h2>Contact Us</h2>
+  <form>
+    <input type="text" placeholder="Full Name" required>
+    <input type="email" placeholder="Email Address" required>
+    <textarea placeholder="Message" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+<footer>
+  <p>© 2025 The Mary’s Residential Cleaning Services</p>
+  <p>📞 Call or Text: <a href="tel:5878362370">587-836-2370</a></p>
+</footer>
+
+<script>
+  let selectedPrice = "75"; // default price
+
+  // Update price when a service is clicked
+  document.querySelectorAll('.service-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      selectedPrice = btn.getAttribute('data-price');
+      alert(`You selected: $${selectedPrice} CAD`);
+    });
+  });
+
+  // Render PayPal button
+  paypal.Buttons({
+    style: { color: 'gold', shape: 'rect', label: 'paypal' },
+    createOrder: function(data, actions) {
+      return actions.order.create({
+        purchase_units: [{
+          amount: { value: selectedPrice },
+          description: "Bathroom Cleaning Service"
+        }]
+      });
+    },
+    onApprove: function(data, actions) {
+      return actions.order.capture().then(function(details) {
+        alert('Payment successful. Thank you, ' + details.payer.name.given_name + '!');
+      });
+    }
+  }).render('#paypal-button-container');
+</script>
+
+</body>
+</html>
